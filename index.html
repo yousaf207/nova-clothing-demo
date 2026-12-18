@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA Clothing | Demo Store</title>
+
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <script>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MG8DGCQ3');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+    header {
+      background: #171717;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    .hero {
+      text-align: center;
+      padding: 35px 15px;
+      background: #e8e3dc;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 30px 15px;
+    }
+    .product {
+      background: white;
+      width: 260px;
+      padding: 18px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .product img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+    button {
+      background: #171717;
+      color: white;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #444;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MG8DGCQ3"
+    height="0" width="0" style="display:none;visibility:hidden">
+    </iframe>
+  </noscript>
+
+  <header>
+    <h1>NOVA CLOTHING</h1>
+    <p>Modern Fashion Store</p>
+  </header>
+
+  <section class="hero">
+    <h2>Discover Your Style</h2>
+    <p>Premium Fashion. Simple Style.</p>
+  </section>
+
+  <section class="products">
+
+    <div class="product">
+      <img src="https://placehold.co/400x400?text=White+Tshirt"
+           alt="White T-Shirt">
+      <h3>White T-Shirt</h3>
+      <p>$25</p>
+      <button onclick="addToCart('SKU001','White T-Shirt',25)">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="https://placehold.co/400x400?text=Black+Hoodie"
+           alt="Black Hoodie">
+      <h3>Black Hoodie</h3>
+      <p>$45</p>
+      <button onclick="addToCart('SKU002','Black Hoodie',45)">
+        Add to Cart
+      </button>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>NOVA Clothing - Tracking Training Project</p>
+  </footer>
+
+  <script>
+    function addToCart(id, name, price) {
+      window.dataLayer.push({
+        event: 'add_to_cart',
+        ecommerce: {
+          currency: 'USD',
+          value: price,
+          items: [{
+            item_id: id,
+            item_name: name,
+            price: price,
+            quantity: 1
+          }]
+        }
+      });
+
+      alert(name + ' added to cart!');
+    }
+  </script>
+
+</body>
+</html>
